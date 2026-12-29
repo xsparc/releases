@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "slug": "combo-crush",
+  "name": "Combo Crush",
+  "platform": "android",
+  "events": [
+    {
+      "type": "release",
+      "version": "0.1.0",
+      "build": "1",
+      "platform": "android",
+      "channel": "beta",
+      "date": "2026-12-29",
+      "arch": "arm64",
+      "format": "apk",
+      "requirements": "Android 8.0 or later (API 26) on an ARM64 device.",
+      "notes": "Public test build. This APK is debug-signed and debuggable. A future build with a different signing key may require uninstalling this build, which can erase local progress.\n\nPlace jewel pieces to clear rows and columns. Play Endless or try the 18-drop Daily Challenge. The game saves one active run on your device.",
+      "url": "https://github.com/xsparc/releases/releases/download/combo-crush-android-v0.1.0/ComboCrush-v0.1.0-Android-arm64.apk",
+      "bytes": 175095004,
+      "sha256": "3844a0c0d08d7af965487a2e3fd40c92dc18e1706908781db3e8ffe368d50068"
+    }
+  ]
+}

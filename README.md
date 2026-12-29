@@ -7,7 +7,9 @@ Independent apps, games and experimental software by Louijie Compo.
 ## Project directory
 
 <!-- catalog:start -->
-No published packages yet.
+| Project | Platform | Channel | Release notes | Get the app | Date |
+| --- | --- | --- | --- | --- | --- |
+| Combo Crush | Android | Public test build · Debug-signed | [0.1.0](https://github.com/xsparc/releases/releases/tag/combo-crush-android-v0.1.0) | [APK · ARM64 · 167 MiB](https://github.com/xsparc/releases/releases/download/combo-crush-android-v0.1.0/ComboCrush-v0.1.0-Android-arm64.apk) | 2026-12-29 |
 <!-- catalog:end -->
 
 ## Choosing a release
