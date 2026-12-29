@@ -1,0 +1,12 @@
+# Only the public directory, documentation and its tooling belong in Git.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/PUBLISHING.md
+!/catalog/
+!/catalog/*/
+!/catalog/*/*.json
+!/tools/
+!/tools/catalog.mjs
+!/tools/catalog.test.mjs
