@@ -122,7 +122,9 @@ function update(write) {
   const path = join(root, "README.md");
   const before = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
   const marker = /<!-- catalog:start -->[\s\S]*?<!-- catalog:end -->/;
-  assert(marker.test(before));
+  assert.equal(before.split("<!-- catalog:start -->").length, 2, "Expected one start marker");
+  assert.equal(before.split("<!-- catalog:end -->").length, 2, "Expected one end marker");
+  assert(marker.test(before), "Reversed catalogue markers");
   const after = before.replace(marker, () => "<!-- catalog:start -->\n" + table + "\n<!-- catalog:end -->");
   if (write) writeFileSync(path, after);
   else assert(before === after, "Stale directory. Run node tools/catalog.mjs --write");

@@ -29,3 +29,11 @@ Use one release per project, platform and version. An Android build and a Window
 7. A website handoff for a single event consists of `schema`, `slug` and `event`. Confirm the corresponding product profile separately. For an urgent removal, disable the affected download at its host and remove its public links. Record a withdrawal with the original event key, UTC date and reason. Also withdraw the website listing. Recheck earlier versions before making one available again.
 
 The public index is a directory of releases. The website and each app maintain their own publication schedules.
+
+## Directory checks
+
+Run `node --test tools/catalog.test.mjs` and `node tools/catalog.mjs --check`.
+The read-only workflow repeats these on pull requests and pushes to main.
+Keep exactly one ordered pair of catalogue markers in README.md. If the
+table is stale, regenerate it with `--write` and review the diff. These
+checks do not fetch packages or establish which builds may be published.
