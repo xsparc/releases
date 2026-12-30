@@ -1,4 +1,8 @@
 import test from "node:test";
+import { spawnSync } from "node:child_process";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import assert from "node:assert/strict";
 import { current } from "./catalog.mjs";
 
@@ -58,4 +62,36 @@ test("reject mismatched files, versions, stores and channels", () => {
   assert.throws(() => index(a, a));
   assert.throws(() => index(a, { ...a, channel: "beta" }));
   assert.throws(() => index(link("ios", "app-store", "https://example.org/app/id123")));
+});
+
+test("directory check catches drift, recovers and refuses ambiguous markers", t => {
+  const root = mkdtempSync(join(tmpdir(), "catalog-test-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, "tools"));
+  mkdirSync(join(root, "catalog", "example"), { recursive: true });
+  copyFileSync(new URL("./catalog.mjs", import.meta.url), join(root, "tools", "catalog.mjs"));
+  const doc = { schema: 1, slug: "example", platform: "android", name: "Example",
+    events: [file("android", "apk")] };
+  writeFileSync(join(root, "catalog/example/android.json"), JSON.stringify(doc));
+  const readme = join(root, "README.md");
+  const run = flag => spawnSync(process.execPath, ["tools/catalog.mjs", flag],
+    { cwd: root, encoding: "utf8" });
+  const stale = "Header\n<!-- catalog:start -->\nOld\n<!-- catalog:end -->\nFooter\n";
+  writeFileSync(readme, stale);
+  assert.equal(run("--check").status, 1);
+  assert.equal(readFileSync(readme, "utf8"), stale);
+  const write = run("--write");
+  assert.equal(write.status, 0, write.stderr);
+  const updated = readFileSync(readme, "utf8");
+  assert.match(updated, /Example.*Android.*1\.0\.0/);
+  assert.ok(updated.startsWith("Header\n") && updated.endsWith("Footer\n"));
+  assert.equal(run("--check").status, 0);
+  for (const bad of [updated + stale, updated + "<!-- catalog:end -->",
+    "<!-- catalog:end -->\n<!-- catalog:start -->", "Header"]) {
+    writeFileSync(readme, bad);
+    for (const flag of ["--check", "--write"]) {
+      assert.equal(run(flag).status, 1);
+      assert.equal(readFileSync(readme, "utf8"), bad);
+    }
+  }
 });

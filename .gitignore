@@ -10,3 +10,7 @@
 !/tools/
 !/tools/catalog.mjs
 !/tools/catalog.test.mjs
+
+!/.github/
+!/.github/workflows/
+!/.github/workflows/catalog.yml
